@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoulderLog</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="app">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOUR CLIMBING JOURNAL</p>
+                <h1>BoulderLog<span>.</span></h1>
+            </div>
+            <p class="subtitle">Keep track of the problems you're working on.</p>
+        </header>
+
+        <section class="stats" aria-label="Climbing statistics">
+            <article class="stat-card">
+                <span class="stat-label">Total climbs</span>
+                <strong id="total-count">0</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Completed</span>
+                <strong id="completed-count">0</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Success rate</span>
+                <strong id="success-rate">0%</strong>
+            </article>
+        </section>
+
+        <section class="panel form-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">CLIMB DETAILS</p>
+                    <h2 id="form-title">Add a climb</h2>
+                </div>
+            </div>
+
+            <form id="climb-form">
+                <div class="form-grid">
+                    <label>
+                        Name <span class="optional">(optional)</span>
+                        <input id="name" name="name" type="text" placeholder="e.g. Blue corner">
+                    </label>
+
+                    <label>
+                        Grade
+                        <select id="grade" name="grade" required>
+                            <option value="">Choose grade</option>
+                            <option>VB</option><option>V0</option><option>V1</option>
+                            <option>V2</option><option>V3</option><option>V4</option>
+                            <option>V5</option><option>V6</option><option>V7</option>
+                            <option>V8</option><option>V9</option><option>V10</option>
+                            <option>V11</option><option>V12</option><option>V13</option>
+                            <option>V14</option><option>V15</option><option>V16</option>
+                            <option>V17</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Attempts
+                        <input id="attempts" name="attempts" type="number" min="1" value="1" required>
+                    </label>
+
+                    <label>
+                        Climb type
+                        <select id="climb-type" name="climbType">
+                            <option value="">Not specified</option>
+                            <option>Slab</option>
+                            <option>Vertical</option>
+                            <option>Overhang</option>
+                            <option>Roof</option>
+                            <option>Arete</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label class="check-label">
+                    <input id="completed" name="completed" type="checkbox">
+                    <span>I completed this climb</span>
+                </label>
+
+                <div class="form-actions">
+                    <button class="primary-button" id="save-button" type="submit">Add climb</button>
+                    <button class="text-button hidden" id="cancel-button" type="button">Cancel</button>
+                </div>
+                <p id="form-message" class="message" role="status"></p>
+            </form>
+        </section>
+
+        <section class="climbs-section">
+            <div class="list-heading">
+                <div>
+                    <p class="eyebrow">YOUR SESSION LOG</p>
+                    <h2>Climbs</h2>
+                </div>
+                <span id="list-count" class="count-label">0 climbs</span>
+            </div>
+            <div id="climb-list" class="climb-list">
+                <p class="empty-state">No climbs logged yet. Add your first climb above.</p>
+            </div>
+        </section>
+        <footer>One climb at a time.</footer>
+    </main>
+    <script src="/app.js"></script>
+</body>
+</html>

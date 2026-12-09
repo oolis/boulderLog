@@ -1,0 +1,12 @@
+{
+  "name": "BoulderLog Java",
+  "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "BoulderLog",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "mvn -q -DskipTests package"
+}
